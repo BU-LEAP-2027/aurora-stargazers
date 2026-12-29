@@ -8,10 +8,17 @@ URL = (
 )
 
 
-# Downloads tonight's weather in Boston. It gives back:
-# {"date": "2027-01-06", "sunset": "16:27", "sunrise": "07:13",
-#  "hours": [{"time": "17:00", "clouds": 40, "temperature": 31.5}, ...until 05:00]}
-# clouds: 0 is a clear sky, 100 is all clouds. sunrise is tomorrow's.
+# Downloads tonight's weather in Boston. It gives back something like this:
+# {"date": "2027-01-06",
+# "sunset": "16:27",
+# "sunrise": "07:13",
+#  "hours": [
+#               {"time": "17:00", "clouds": 40, "temperature": 31.5},
+#               ...until 05:00
+#           ]
+# }
+
+# clouds: 0 is a clear sky, 100 is all clouds.
 def get_tonight():
     with urllib.request.urlopen(URL) as response:
         weather = json.load(response)
