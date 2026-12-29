@@ -30,6 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: echo "FUNCTION_NAME=${REPO_NAME,,}" >> "$GITHUB_ENV" # the page has the same name as your repo, in small letters
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      - run: pip install --target . -r requirements.txt # puts the libraries next to your code, so AWS gets them too
       - run: zip -r lambda.zip . -x ".git/*" ".github/*" "guide/*" "test_*" "*.md"
       - uses: aws-actions/configure-aws-credentials@v6
         with:
